@@ -1,0 +1,175 @@
+.large-text {
+    font-size: 19px;
+}
+
+.large-text .auth-card__description,
+.large-text .field label,
+.large-text .field input,
+.large-text .game-button,
+.large-text .utility-button,
+.large-text .control-hint {
+    font-size: 1.15em;
+}
+
+.high-contrast {
+    background: #fff;
+    color: #000;
+}
+
+.high-contrast .auth-screen {
+    background: #fff;
+    color: #000;
+}
+
+.high-contrast .background-grid {
+    opacity: 0.12;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px);
+}
+
+.high-contrast .orbit {
+    border-color: rgba(23, 105, 210, 0.45);
+}
+
+.high-contrast .orbit__circle {
+    border-color: rgba(23, 105, 210, 0.4);
+}
+
+.high-contrast .header-bar,
+.high-contrast .utility-bar {
+    border-color: #1769d2;
+    background: #fff;
+    color: #000;
+}
+
+.high-contrast .header-bar::before,
+.high-contrast .header-bar::after {
+    display: none;
+}
+
+.high-contrast .header-title h1,
+.high-contrast .control-hint,
+.high-contrast .utility-button,
+.high-contrast .track-label,
+.high-contrast .marquee-text {
+    color: #000;
+    text-shadow: none;
+}
+
+.high-contrast .control-key {
+    border: 2px solid #1769d2;
+    background: #fff;
+    color: #000;
+    box-shadow: none;
+}
+
+.high-contrast .control-key--red {
+    border-color: #1769d2;
+}
+
+.high-contrast .auth-card {
+    color: #000;
+    border: 4px solid #1769d2;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.high-contrast .section-heading__eyebrow,
+.high-contrast .auth-card__title,
+.high-contrast .auth-card__description,
+.high-contrast .field label,
+.high-contrast .field-hint {
+    color: #000;
+    text-shadow: none;
+}
+
+.high-contrast .section-heading__line {
+    background: #1769d2;
+}
+
+.high-contrast .field input {
+    border: 2px solid #1769d2;
+    background: #fff;
+    color: #000;
+}
+
+.high-contrast .field input::placeholder {
+    color: #555;
+}
+
+.high-contrast .password-toggle {
+    color: #1769d2;
+}
+
+.high-contrast .game-button {
+    border: 2px solid #1769d2;
+    background: #fff;
+    color: #000;
+    box-shadow: none;
+}
+
+.high-contrast .game-screen {
+    box-shadow: none;
+    border-color: #1769d2;
+    background: #fff;
+}
+
+.high-contrast .utility-button {
+    border: 2px solid #1769d2;
+    border-color: #1769d2;
+    background: #fff;
+    color: #000;
+    box-shadow: none;
+}
+
+.high-contrast .vinyl-button {
+    border-color: #1769d2;
+    background: #fff;
+}
+
+.high-contrast .divider {
+    color: #000;
+}
+
+.high-contrast .divider::before,
+.high-contrast .divider::after {
+    background: #1769d2;
+}
+
+.high-contrast .auth-card::before {
+    border-color: rgba(23, 105, 210, 0.35);
+}
+
+.high-contrast .game-screen__glass {
+    border-color: #000;
+    box-shadow: none;
+}
+
+.high-contrast .utility-bar {
+    border-top-color: #1769d2;
+    background: #fff;
+    box-shadow: none;
+}
+
+.high-contrast .utility-bar::before {
+    border-color: rgba(23, 105, 210, 0.35);
+}
+
+.high-contrast .music-player {
+    border-color: #1769d2;
+    background: #fff;
+    box-shadow: none;
+}
+
+.high-contrast .marquee-window {
+    border-color: #1769d2;
+    background: #fff;
+    box-shadow: none;
+}
+
+.high-contrast .marquee-text,
+.high-contrast .track-label {
+    color: #000;
+    text-shadow: none;
+}

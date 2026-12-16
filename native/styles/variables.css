@@ -1,0 +1,33 @@
+:root {
+    color-scheme: dark;
+    --color-page: #152b49;
+    --color-page-deep: #09182d;
+    --color-panel: #315b88;
+    --color-panel-light: #91b6d7;
+    --color-panel-dark: #172e4c;
+    --color-cyan: #53d8f5;
+    --color-cyan-bright: #a8f2ff;
+    --color-text: #ffffff;
+    --color-text-shadow: #10243d;
+    --color-muted: #d2e6f7;
+    --color-danger: #ff6b75;
+    --color-success: #72f0bd;
+    --color-blue: #1769d2;
+    --color-blue-light: #62a9ff;
+    --font-main:
+        "Trebuchet MS",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+    --header-height: 94px;
+    --footer-height: 96px;
+    --content-max: 1440px;
+    --border-dark: 4px solid #10243d;
+    --border-light: 1px solid rgba(220, 242, 255, 0.55);
+    --shadow-panel: 0 8px 18px rgba(0, 0, 0, 0.35);
+    --text-outline:
+        1px 1px 0 var(--color-text-shadow),
+        -1px -1px 0 var(--color-text-shadow),
+        1px -1px 0 var(--color-text-shadow),
+        -1px 1px 0 var(--color-text-shadow);
+}
