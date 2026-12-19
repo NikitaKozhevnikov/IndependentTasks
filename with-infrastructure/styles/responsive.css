@@ -1,0 +1,195 @@
+@media (max-width: 850px) {
+    .screen-panel {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 35px 0;
+    }
+
+    .auth-card,
+    .game-screen {
+        max-width: 570px;
+    }
+
+    .utility-bar {
+        flex-wrap: wrap;
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .music-player {
+        grid-column: 1;
+        justify-self: center;
+    }
+
+    .utility-controls {
+        grid-column: 1;
+        justify-self: center;
+        justify-content: center;
+    }
+
+    .tv-orbit-stage {
+        min-height: 460px;
+    }
+
+    .orbit--large {
+        width: 100%;
+    }
+
+    .orbit--medium {
+        width: 82%;
+    }
+
+    .orbit--small {
+        width: 64%;
+    }
+}
+
+@media (max-width: 560px) {
+    .header-bar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px 20px;
+    }
+
+    .header-controls {
+        gap: 25px;
+    }
+
+    .screen-panel {
+        width: calc(100% - 24px);
+        padding: 25px 0;
+    }
+
+    .auth-card {
+        padding: 22px 18px;
+    }
+
+    .utility-bar {
+        flex-direction: column;
+        align-items: center;
+        padding: 18px 14px 25px;
+    }
+
+    .utility-controls {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .track-display {
+        width: min(52vw, 220px);
+    }
+
+    .utility-bar::after {
+        width: min(58%, 240px);
+    }
+
+    .music-player {
+        max-width: 100%;
+        padding-right: 10px;
+        gap: 10px;
+    }
+
+    .utility-button {
+        padding-inline: 9px;
+        font-size: 0.68rem;
+    }
+
+    .tv-orbit-stage {
+        min-height: 340px;
+    }
+
+    .orbit--large {
+        width: 100%;
+    }
+
+    .orbit--medium {
+        width: 82%;
+    }
+
+    .orbit--small {
+        width: 64%;
+    }
+}
+
+@media (max-width: 320px) {
+    .page-container,
+    .screen-panel {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .page-container {
+        padding-inline: 8px;
+    }
+
+    .screen-panel {
+        padding: 20px 8px;
+        gap: 20px;
+    }
+
+    .auth-card,
+    .game-screen {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 16px 10px;
+        box-sizing: border-box;
+    }
+
+    .auth-card * ,
+    .game-screen * {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .auth-card {
+        font-size: 0.85rem;
+    }
+
+    .auth-card h1 {
+        font-size: 1.5rem;
+    }
+
+    .auth-card button {
+        padding: 9px 5px;
+        font-size: 0.7rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .auth-card input {
+        width: 100%;
+        font-size: 0.8rem;
+    }
+
+    .header-bar {
+        padding-inline: 10px;
+    }
+
+    .header-controls,
+    .utility-controls {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .utility-bar,
+    .music-player {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .tv-orbit-stage {
+        width: 100%;
+        min-height: 280px;
+    }
+
+    .tv {
+        width: 100%;
+        max-width: 100%;
+    }
+}

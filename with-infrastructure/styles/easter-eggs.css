@@ -1,0 +1,37 @@
+.tv-video,
+.tv-image:not([hidden]) {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #10151d;
+}
+
+.tv-image:not([hidden]) {
+    object-fit: contain;
+}
+
+.tv-image {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+.tv-image[hidden] {
+    display: none;
+}
+
+.tv-image.is-visible {
+    animation: tv-image-appear 250ms ease;
+}
+
+.control-key:active {
+    transform: scale(0.9);
+}

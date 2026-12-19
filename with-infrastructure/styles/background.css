@@ -1,0 +1,62 @@
+.background-decoration {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.orbit {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(175, 220, 255, 0.23);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.orbit--large {
+    width: 100%;
+    max-width: 580px;
+    animation: orbit-rotate 70s linear infinite;
+}
+
+.orbit--medium {
+    width: 82%;
+    max-width: 475px;
+    animation: orbit-rotate reverse 40s linear infinite;
+}
+
+.orbit--small {
+    width: 64%;
+    max-width: 370px;
+    animation: orbit-rotate 10s linear infinite;
+}
+
+.orbit__circle {
+    position: absolute;
+    inset: 12%;
+    border: 2px dashed rgba(177, 226, 255, 0.22);
+    border-radius: 50%;
+}
+
+.orbit--medium .orbit__circle {
+    inset: 20%;
+    border: 12px solid rgba(177, 226, 255, 0.17);
+    border-color: rgba(177, 226, 255, 0.17)
+        transparent
+        rgba(177, 226, 255, 0.17)
+        transparent;
+}
+
+.orbit--small .orbit__circle {
+    inset: 25%;
+    border: 9px solid rgba(177, 226, 255, 0.16);
+    border-right-color: transparent;
+    border-left-color: transparent;
+}
