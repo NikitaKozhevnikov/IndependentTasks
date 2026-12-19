@@ -667,22 +667,26 @@ function playButtonSound(type) {
         password: "pupupuIbebebe"
     };
 
-    const savedEmailKey = "auth-saved-email";
-    const temporaryEmailKey = "auth-temporary-email";
+    const savedCredentialsKey = "auth-saved-credentials";
+    const temporaryCredentialsKey = "auth-temporary-credentials";
 
     function restoreSavedLogin() {
-        const savedEmail =
-            localStorage.getItem(savedEmailKey) ||
-            sessionStorage.getItem(temporaryEmailKey);
+        const savedCredentials =
+            localStorage.getItem(savedCredentialsKey) ||
+            sessionStorage.getItem(temporaryCredentialsKey);
 
-        if (!savedEmail) {
+        if (!savedCredentials) {
             return;
         }
 
-        emailInput.value = savedEmail;
+        const credentials = JSON.parse(savedCredentials);
+        const [email, password] = Object.entries(credentials)[0];
+
+        emailInput.value = email;
+        passwordInput.value = password;
 
         rememberSession.checked =
-            localStorage.getItem(savedEmailKey) !== null;
+            localStorage.getItem(savedCredentialsKey) !== null;
 
         formMessage.textContent =
             translations[currentLanguage].savedLogin;
@@ -690,13 +694,25 @@ function playButtonSound(type) {
         formMessage.className = "form-message";
     }
 
-    function saveLogin(email) {
+    function saveLogin(email, password) {
+        const credentials = {
+            [email]: password
+        };
+
         if (rememberSession.checked) {
-            localStorage.setItem(savedEmailKey, email);
-            sessionStorage.removeItem(temporaryEmailKey);
+            localStorage.setItem(
+                savedCredentialsKey,
+                JSON.stringify(credentials)
+            );
+
+            sessionStorage.removeItem(temporaryCredentialsKey);
         } else {
-            sessionStorage.setItem(temporaryEmailKey, email);
-            localStorage.removeItem(savedEmailKey);
+            sessionStorage.setItem(
+                temporaryCredentialsKey,
+                JSON.stringify(credentials)
+            );
+
+            localStorage.removeItem(savedCredentialsKey);
         }
     }
 
@@ -806,7 +822,7 @@ function playButtonSound(type) {
             return;
         }
 
-        saveLogin(enteredEmail);
+        saveLogin(enteredEmail, enteredPassword);
 
         formMessage.textContent =
             translations[currentLanguage].loginSuccess;
