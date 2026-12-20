@@ -139,7 +139,7 @@
         box-sizing: border-box;
     }
 
-    .auth-card * ,
+    .auth-card *,
     .game-screen * {
         min-width: 0;
         max-width: 100%;

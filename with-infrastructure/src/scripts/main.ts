@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
     const root = document.documentElement;
 
     const loginForm = document.getElementById("login-form");
@@ -35,25 +34,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let buttonAudioContext = null;
 
-   const buttonSounds = {
-    A: new Audio("sounds/button-a.mp3"),
-    B: new Audio("sounds/button-b.mp3"),
-    error: new Audio("sounds/combination-error.mp3")
-};
+    const buttonSounds = {
+        A: new Audio("sounds/button-a.mp3"),
+        B: new Audio("sounds/button-b.mp3"),
+        error: new Audio("sounds/combination-error.mp3"),
+    };
 
-function playButtonSound(type) {
-    const sound = buttonSounds[type];
+    function playButtonSound(type) {
+        const sound = buttonSounds[type];
 
-    if (!sound) {
-        return;
+        if (!sound) {
+            return;
+        }
+
+        sound.currentTime = 0;
+
+        sound.play().catch((error) => {
+            console.warn("Не удалось воспроизвести звук:", error);
+        });
     }
-
-    sound.currentTime = 0;
-
-    sound.play().catch(error => {
-        console.warn("Не удалось воспроизвести звук:", error);
-    });
-}
 
     const translations = {
         ru: {
@@ -92,7 +91,7 @@ function playButtonSound(type) {
             socialUnavailable: "Авторизация через этот сервис пока недоступна",
 
             radioWaiting: "РАДИО ОЖИДАЕТ ТРЕК",
-            radioError: "НЕ УДАЛОСЬ ЗАГРУЗИТЬ ТРЕК"
+            radioError: "НЕ УДАЛОСЬ ЗАГРУЗИТЬ ТРЕК",
         },
 
         en: {
@@ -101,7 +100,8 @@ function playButtonSound(type) {
             back: "BACK",
 
             loginTitle: "LOGIN",
-            loginDescription: "E-mail: oiiai@oiiai.com; Password: pupupuIbebebe",
+            loginDescription:
+                "E-mail: oiiai@oiiai.com; Password: pupupuIbebebe",
 
             emailLabel: "E-MAIL",
             passwordLabel: "PASSWORD",
@@ -122,7 +122,8 @@ function playButtonSound(type) {
             emailInvalid: "Error! Enter a valid e-mail address.",
 
             passwordRequired: "Enter your password.",
-            passwordShort: "Error! Password must contain at least 8 characters.",
+            passwordShort:
+                "Error! Password must contain at least 8 characters.",
 
             loginSuccess: "Authorization successful!",
             invalidCredentials: "Error! Incorrect e-mail or password.",
@@ -131,22 +132,22 @@ function playButtonSound(type) {
             socialUnavailable: "Social login is currently unavailable.",
 
             radioWaiting: "RADIO IS WAITING FOR A TRACK",
-            radioError: "COULD NOT LOAD THE TRACK"
-        }
+            radioError: "COULD NOT LOAD THE TRACK",
+        },
     };
 
     let currentLanguage = localStorage.getItem("auth-language");
 
     if (currentLanguage !== "ru" && currentLanguage !== "en") {
         currentLanguage = navigator.language.toLowerCase().startsWith("ru")
-                ? "ru"
-                : "en";
+            ? "ru"
+            : "en";
     }
 
     function translatePage() {
         document.documentElement.lang = currentLanguage;
 
-        document.querySelectorAll("[data-i18n]").forEach(element => {
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
             const key = element.dataset.i18n;
 
             const translation = translations[currentLanguage][key];
@@ -176,25 +177,25 @@ function playButtonSound(type) {
     const tracks = [
         {
             src: "music/High Flying Groove - Sonic Riders [OST].mp3",
-            title: "High Flying Groove - Sonic Riders"
+            title: "High Flying Groove - Sonic Riders",
         },
         {
             src: "music/Theme of Metal City - Sonic Riders [OST].mp3",
-            title: "Theme of Metal City - Sonic Riders"
+            title: "Theme of Metal City - Sonic Riders",
         },
         {
             src: "music/Will You Continue - Sonic Adventure [OST].mp3",
-            title: "Will You Continue - Sonic Adventure"
+            title: "Will You Continue - Sonic Adventure",
         },
         {
             src: "music/Start Up Your EX Gear! - Sonic Riders [OST].mp3",
-            title: "Start Up Your EX Gear! - Sonic Riders"
-        }
+            title: "Start Up Your EX Gear! - Sonic Riders",
+        },
     ];
 
     const abbaTrack = {
         src: "music/ABBA - Money, Money, Money.mp3",
-        title: "ABBA - Money, Money, Money"
+        title: "ABBA - Money, Money, Money",
     };
 
     let currentTrackIndex = -1;
@@ -242,7 +243,6 @@ function playButtonSound(type) {
             await backgroundMusic.play();
 
             musicIsPlaying = true;
-
         } catch (error) {
             musicIsPlaying = false;
 
@@ -251,7 +251,6 @@ function playButtonSound(type) {
 
         if (currentTrack === abbaTrack) {
             setTvVideo("media/abba-video.mp4", musicIsPlaying);
-
         } else if (currentTvMode === "abba") {
             setTvVideo("media/tv-noise.mp4", true);
         }
@@ -263,9 +262,7 @@ function playButtonSound(type) {
         currentTrackIndex = getRandomTrackIndex();
 
         if (currentTrackIndex === -1) {
-            updateTrackDisplay(
-                translations[currentLanguage].radioError
-            );
+            updateTrackDisplay(translations[currentLanguage].radioError);
 
             return;
         }
@@ -274,13 +271,11 @@ function playButtonSound(type) {
     }
 
     async function toggleMusic() {
-
         if (rewardIsPlaying) {
             return;
         }
 
         if (musicIsPlaying) {
-
             backgroundMusic.pause();
 
             if (currentTrack === abbaTrack) {
@@ -288,9 +283,7 @@ function playButtonSound(type) {
             }
 
             musicIsPlaying = false;
-
         } else if (backgroundMusic.src && !backgroundMusic.ended) {
-
             try {
                 await backgroundMusic.play();
 
@@ -299,15 +292,12 @@ function playButtonSound(type) {
                 if (currentTrack === abbaTrack) {
                     setTvVideo("media/abba-video.mp4", true);
                 }
-
             } catch (error) {
                 musicIsPlaying = false;
 
                 console.warn("Не удалось продолжить музыку:", error);
             }
-
         } else {
-
             await playRandomTrack();
 
             return;
@@ -339,13 +329,11 @@ function playButtonSound(type) {
 
         updateMusicPlayer();
 
-        updateTrackDisplay(
-            translations[currentLanguage].radioError
-        );
+        updateTrackDisplay(translations[currentLanguage].radioError);
 
         console.warn(
             "Не удалось загрузить аудиофайл:",
-            backgroundMusic.currentSrc
+            backgroundMusic.currentSrc,
         );
     });
 
@@ -369,17 +357,11 @@ function playButtonSound(type) {
             tvVideo.load();
         }
 
-        currentTvMode = src === "media/abba-video.mp4"
-            ? "abba"
-            : "noise";
+        currentTvMode = src === "media/abba-video.mp4" ? "abba" : "noise";
 
         if (shouldPlay) {
-
-            tvVideo.play().catch(() => {
-            });
-
+            tvVideo.play().catch(() => {});
         } else {
-
             tvVideo.pause();
         }
     }
@@ -401,15 +383,9 @@ function playButtonSound(type) {
     }
 
     function restoreTv() {
-
         if (currentTrack === abbaTrack) {
-            setTvVideo(
-                "media/abba-video.mp4",
-                musicIsPlaying
-            );
-
+            setTvVideo("media/abba-video.mp4", musicIsPlaying);
         } else {
-
             setTvVideo("media/tv-noise.mp4", true);
         }
     }
@@ -418,7 +394,7 @@ function playButtonSound(type) {
         "media/advices/sonic-advice-1.png",
         "media/advices/sonic-advice-2.png",
         "media/advices/sonic-advice-3.png",
-        "media/advices/not-sonic-but-advise-from-the-first-lecture.png"
+        "media/advices/not-sonic-but-advise-from-the-first-lecture.png",
     ];
 
     let shuffledAdvices = [];
@@ -430,8 +406,7 @@ function playButtonSound(type) {
         for (let i = shuffled.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
 
-            [shuffled[i], shuffled[j]] =
-                [shuffled[j], shuffled[i]];
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
 
         return shuffled;
@@ -449,8 +424,10 @@ function playButtonSound(type) {
                 shuffledAdvices.length > 1 &&
                 shuffledAdvices[0] === lastAdvice
             ) {
-                [shuffledAdvices[0], shuffledAdvices[1]] =
-                    [shuffledAdvices[1], shuffledAdvices[0]];
+                [shuffledAdvices[0], shuffledAdvices[1]] = [
+                    shuffledAdvices[1],
+                    shuffledAdvices[0],
+                ];
             }
         }
 
@@ -484,20 +461,18 @@ function playButtonSound(type) {
     const rewardImages = [
         "media/rewards/sillik.png",
         "media/rewards/tatarin.png",
-        "media/rewards/tipa-jaba-script.png"
+        "media/rewards/tipa-jaba-script.png",
     ];
 
     function getRandomImage(images) {
-    if (images.length === 0) {
-        return null;
+        if (images.length === 0) {
+            return null;
+        }
+
+        const randomIndex = Math.floor(Math.random() * images.length);
+
+        return images[randomIndex];
     }
-
-    const randomIndex = Math.floor(
-        Math.random() * images.length
-    );
-
-    return images[randomIndex];
-}
 
     let rewardIsPlaying = false;
     let previousMusicTime = 0;
@@ -524,20 +499,14 @@ function playButtonSound(type) {
 
         updateMusicPlayer();
 
-        showTvImage(
-            getRandomImage(rewardImages)
-        );
+        showTvImage(getRandomImage(rewardImages));
 
         celebrationMusic.currentTime = 0;
 
         try {
             await celebrationMusic.play();
-
         } catch (error) {
-            console.warn(
-                "Не удалось запустить праздничную мелодию:",
-                error
-            );
+            console.warn("Не удалось запустить праздничную мелодию:", error);
 
             finishReward();
         }
@@ -555,25 +524,18 @@ function playButtonSound(type) {
         celebrationMusic.currentTime = 0;
 
         if (musicWasPlaying && backgroundMusic.src) {
-
             backgroundMusic.currentTime = previousMusicTime;
 
             try {
                 await backgroundMusic.play();
 
                 musicIsPlaying = true;
-
             } catch (error) {
                 musicIsPlaying = false;
 
-                console.warn(
-                    "Не удалось продолжить радио:",
-                    error
-                );
+                console.warn("Не удалось продолжить радио:", error);
             }
-
         } else {
-
             musicIsPlaying = false;
         }
 
@@ -582,10 +544,7 @@ function playButtonSound(type) {
         restoreTv();
     }
 
-    celebrationMusic.addEventListener(
-        "ended",
-        finishReward
-    );
+    celebrationMusic.addEventListener("ended", finishReward);
 
     celebrationMusic.addEventListener("error", () => {
         if (rewardIsPlaying) {
@@ -595,7 +554,7 @@ function playButtonSound(type) {
 
     tvScreen.addEventListener("click", showReward);
 
-    tvScreen.addEventListener("keydown", event => {
+    tvScreen.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             showReward();
@@ -607,16 +566,13 @@ function playButtonSound(type) {
     let enteredSequence = [];
 
     async function handleSecretButton(button) {
-
         if (rewardIsPlaying) {
             return;
         }
 
-        const expectedButton =
-            secretSequence[enteredSequence.length];
+        const expectedButton = secretSequence[enteredSequence.length];
 
         if (button !== expectedButton) {
-
             enteredSequence = [];
 
             playButtonSound("error");
@@ -629,15 +585,11 @@ function playButtonSound(type) {
         playButtonSound(button);
 
         if (enteredSequence.length === secretSequence.length) {
-
             enteredSequence = [];
 
             clearTimeout(adviceTimer);
 
-            setTvVideo(
-                "media/abba-video.mp4",
-                false
-            );
+            setTvVideo("media/abba-video.mp4", false);
 
             await playTrack(abbaTrack);
         }
@@ -656,15 +608,14 @@ function playButtonSound(type) {
 
         passwordInput.type = isHidden ? "text" : "password";
 
-        passwordToggle.textContent =
-            isHidden
-                ? translations[currentLanguage].hide
-                : translations[currentLanguage].show;
+        passwordToggle.textContent = isHidden
+            ? translations[currentLanguage].hide
+            : translations[currentLanguage].show;
     });
 
     const demoCredentials = {
         email: "oiiai@oiiai.com",
-        password: "pupupuIbebebe"
+        password: "pupupuIbebebe",
     };
 
     const savedCredentialsKey = "auth-saved-credentials";
@@ -688,28 +639,27 @@ function playButtonSound(type) {
         rememberSession.checked =
             localStorage.getItem(savedCredentialsKey) !== null;
 
-        formMessage.textContent =
-            translations[currentLanguage].savedLogin;
+        formMessage.textContent = translations[currentLanguage].savedLogin;
 
         formMessage.className = "form-message";
     }
 
     function saveLogin(email, password) {
         const credentials = {
-            [email]: password
+            [email]: password,
         };
 
         if (rememberSession.checked) {
             localStorage.setItem(
                 savedCredentialsKey,
-                JSON.stringify(credentials)
+                JSON.stringify(credentials),
             );
 
             sessionStorage.removeItem(temporaryCredentialsKey);
         } else {
             sessionStorage.setItem(
                 temporaryCredentialsKey,
-                JSON.stringify(credentials)
+                JSON.stringify(credentials),
             );
 
             localStorage.removeItem(savedCredentialsKey);
@@ -721,7 +671,7 @@ function playButtonSound(type) {
 
         passwordError.textContent = "";
 
-        document.querySelectorAll(".field").forEach(field => {
+        document.querySelectorAll(".field").forEach((field) => {
             field.classList.remove("has-error");
             field.querySelector("input").removeAttribute("aria-invalid");
         });
@@ -755,43 +705,21 @@ function playButtonSound(type) {
         const text = translations[currentLanguage];
 
         if (!email) {
-
-            showError(
-                emailInput,
-                emailError,
-                text.emailRequired
-            );
+            showError(emailInput, emailError, text.emailRequired);
 
             isValid = false;
-
         } else if (!validateEmail(email)) {
-
-            showError(
-                emailInput,
-                emailError,
-                text.emailInvalid
-            );
+            showError(emailInput, emailError, text.emailInvalid);
 
             isValid = false;
         }
 
         if (!password) {
-
-            showError(
-                passwordInput,
-                passwordError,
-                text.passwordRequired
-            );
+            showError(passwordInput, passwordError, text.passwordRequired);
 
             isValid = false;
-
         } else if (password.length < 8) {
-
-            showError(
-                passwordInput,
-                passwordError,
-                text.passwordShort
-            );
+            showError(passwordInput, passwordError, text.passwordShort);
 
             isValid = false;
         }
@@ -799,7 +727,7 @@ function playButtonSound(type) {
         return isValid;
     }
 
-    loginForm.addEventListener("submit", event => {
+    loginForm.addEventListener("submit", (event) => {
         event.preventDefault();
 
         if (!validateForm()) {
@@ -816,72 +744,53 @@ function playButtonSound(type) {
             formMessage.textContent =
                 translations[currentLanguage].invalidCredentials;
 
-            formMessage.className =
-                "form-message is-error";
+            formMessage.className = "form-message is-error";
 
             return;
         }
 
         saveLogin(enteredEmail, enteredPassword);
 
-        formMessage.textContent =
-            translations[currentLanguage].loginSuccess;
+        formMessage.textContent = translations[currentLanguage].loginSuccess;
 
-        formMessage.className =
-            "form-message is-success";
+        formMessage.className = "form-message is-success";
     });
 
     emailInput.addEventListener("input", () => {
         emailError.textContent = "";
         emailInput.removeAttribute("aria-invalid");
 
-        emailInput
-            .closest(".field")
-            .classList.remove("has-error");
+        emailInput.closest(".field").classList.remove("has-error");
     });
 
     passwordInput.addEventListener("input", () => {
         passwordError.textContent = "";
         passwordInput.removeAttribute("aria-invalid");
 
-        passwordInput
-            .closest(".field")
-            .classList.remove("has-error");
+        passwordInput.closest(".field").classList.remove("has-error");
     });
 
-    socialButtons.forEach(button => {
+    socialButtons.forEach((button) => {
         button.addEventListener("click", () => {
-
             formMessage.textContent =
                 translations[currentLanguage].socialUnavailable;
 
-            formMessage.className =
-                "form-message is-error";
+            formMessage.className = "form-message is-error";
         });
     });
 
-    let largeTextEnabled =
-        localStorage.getItem("auth-large-text") === "true";
+    let largeTextEnabled = localStorage.getItem("auth-large-text") === "true";
 
     function updateFontSize() {
-        root.classList.toggle(
-            "large-text",
-            largeTextEnabled
-        );
+        root.classList.toggle("large-text", largeTextEnabled);
 
-        fontSizeToggle.setAttribute(
-            "aria-pressed",
-            String(largeTextEnabled)
-        );
+        fontSizeToggle.setAttribute("aria-pressed", String(largeTextEnabled));
     }
 
     fontSizeToggle.addEventListener("click", () => {
         largeTextEnabled = !largeTextEnabled;
 
-        localStorage.setItem(
-            "auth-large-text",
-            String(largeTextEnabled)
-        );
+        localStorage.setItem("auth-large-text", String(largeTextEnabled));
 
         updateFontSize();
     });
@@ -890,24 +799,18 @@ function playButtonSound(type) {
         localStorage.getItem("auth-high-contrast") === "true";
 
     function updateContrast() {
-        root.classList.toggle(
-            "high-contrast",
-            highContrastEnabled
-        );
+        root.classList.toggle("high-contrast", highContrastEnabled);
 
         contrastToggle.setAttribute(
             "aria-pressed",
-            String(highContrastEnabled)
+            String(highContrastEnabled),
         );
     }
 
     contrastToggle.addEventListener("click", () => {
         highContrastEnabled = !highContrastEnabled;
 
-        localStorage.setItem(
-            "auth-high-contrast",
-            String(highContrastEnabled)
-        );
+        localStorage.setItem("auth-high-contrast", String(highContrastEnabled));
 
         updateContrast();
     });
@@ -922,8 +825,5 @@ function playButtonSound(type) {
 
     updateMusicPlayer();
 
-    updateTrackDisplay(
-        translations[currentLanguage].radioWaiting
-    );
-
+    updateTrackDisplay(translations[currentLanguage].radioWaiting);
 });

@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Форма авторизации JS</title>
-        <link rel="stylesheet" href="styles/form.css">
-        <link rel="icon" href="/native/media/prikolno.ico">
-        <script src="script.js" defer></script>
+        <link rel="stylesheet" href="/src/styles/form.css" />
+        <link rel="icon" href="/media/prikolno.ico" />
+        <script type="module" src="/src/scripts/main.ts"></script>
     </head>
 
     <body>
@@ -32,61 +32,125 @@
                     </div>
                     <div class="header-controls">
                         <div class="control-hint">
-                            <button class="control-key" id="button-a" type="button">A</button>
+                            <button
+                                class="control-key"
+                                id="button-a"
+                                type="button"
+                            >
+                                A
+                            </button>
                             <span data-i18n="select">Выбрать</span>
                         </div>
                         <div class="control-hint">
-                            <button class="control-key control-key--red" id="button-b" type="button">B</button>
+                            <button
+                                class="control-key control-key--red"
+                                id="button-b"
+                                type="button"
+                            >
+                                B
+                            </button>
                             <span data-i18n="back">Назад</span>
                         </div>
                     </div>
                 </header>
 
                 <main class="screen-panel">
-
                     <!-- Непосредственно, сама форма авторизации -->
                     <section class="auth-card">
                         <h2 class="auth-card__title" data-i18n="loginTitle">
                             Авторизация
                         </h2>
-                        <p class="auth-card__description" data-i18n="loginDescription">
-                            Почта: oiiai@oiiai.com; Пароль: pupupuIbebebe 
+                        <p
+                            class="auth-card__description"
+                            data-i18n="loginDescription"
+                        >
+                            Почта: oiiai@oiiai.com; Пароль: pupupuIbebebe
                         </p>
                         <form id="login-form" class="login-form" novalidate>
                             <div class="field">
                                 <label for="email" data-i18n="emailLabel">
                                     Электронная почта
                                 </label>
-                                <input id="email" name="email" type="email" autocomplete="username" placeholder="example@example.com" required maxlength="254" aria-describedby="email-error">
-                                <span class="field-error" id="email-error" aria-live="polite"></span>
+                                <input
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    autocomplete="username"
+                                    placeholder="example@example.com"
+                                    required
+                                    maxlength="254"
+                                    aria-describedby="email-error"
+                                />
+                                <span
+                                    class="field-error"
+                                    id="email-error"
+                                    aria-live="polite"
+                                ></span>
                             </div>
                             <div class="field">
                                 <label for="password" data-i18n="passwordLabel">
                                     Пароль
                                 </label>
                                 <div class="password-wrap">
-
-                                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="* * * * * * * * *" required minlength="8" maxlength="64" aria-describedby="password-hint password-error">
-                                    <button class="password-toggle" id="password-toggle" type="button" data-i18n="show">
+                                    <input
+                                        id="password"
+                                        name="password"
+                                        type="password"
+                                        autocomplete="current-password"
+                                        placeholder="* * * * * * * * *"
+                                        required
+                                        minlength="8"
+                                        maxlength="64"
+                                        aria-describedby="password-hint password-error"
+                                    />
+                                    <button
+                                        class="password-toggle"
+                                        id="password-toggle"
+                                        type="button"
+                                        data-i18n="show"
+                                    >
                                         Показать
                                     </button>
                                 </div>
-                                <span class="field-hint" id="password-hint" data-i18n="passwordHint">
+                                <span
+                                    class="field-hint"
+                                    id="password-hint"
+                                    data-i18n="passwordHint"
+                                >
                                     Не менее 8 символов
                                 </span>
-                                <span class="field-error" id="password-error" aria-live="polite"></span>
+                                <span
+                                    class="field-error"
+                                    id="password-error"
+                                    aria-live="polite"
+                                ></span>
                             </div>
                             <label class="remember-session">
-                                <input id="remember-session" name="remember-session" type="checkbox">
-                                <span data-i18n="rememberSession">Сохранить сессию</span>
+                                <input
+                                    id="remember-session"
+                                    name="remember-session"
+                                    type="checkbox"
+                                />
+                                <span data-i18n="rememberSession"
+                                    >Сохранить сессию</span
+                                >
                             </label>
 
-                            <button class="game-button game-button--primary" id="login-button" type="submit">
+                            <button
+                                class="game-button game-button--primary"
+                                id="login-button"
+                                type="submit"
+                            >
                                 <span data-i18n="loginButton">Войти</span>
                                 <span class="button-arrow">›</span>
                             </button>
 
-                            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                            <p
+                                class="form-message"
+                                id="form-message"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
                         </form>
 
                         <div class="divider">
@@ -94,32 +158,65 @@
                         </div>
 
                         <div class="social-actions">
-                            <button class="game-button game-button--secondary" type="button" data-provider="Google">
+                            <button
+                                class="game-button game-button--secondary"
+                                type="button"
+                                data-provider="Google"
+                            >
                                 GOOGLE
                             </button>
 
-                            <button class="game-button game-button--secondary"type="button" data-provider="VK">
+                            <button
+                                class="game-button game-button--secondary"
+                                type="button"
+                                data-provider="VK"
+                            >
                                 VK
                             </button>
 
                             <!-- Извините за это, мне показалось хихикашным макс добавить -->
-                            <button class="game-button game-button--secondary"type="button" data-provider="Max">
-                                MAX 
+                            <button
+                                class="game-button game-button--secondary"
+                                type="button"
+                                data-provider="Max"
+                            >
+                                MAX
                             </button>
-
                         </div>
-
                     </section>
 
                     <!-- ТВ экранчик -->
                     <div class="tv-orbit-stage">
                         <aside class="game-screen">
-                            <div class="game-screen__glass" id="easter-egg-screen" role="button" tabindex="0" aria-label="Получить случайную награду">
-                                <video class="tv-video" id="tv-video" autoplay muted loop playsinline preload="metadata">
-                                    <source src="media/tv-noise.mp4" type="video/mp4">
+                            <div
+                                class="game-screen__glass"
+                                id="easter-egg-screen"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Получить случайную награду"
+                            >
+                                <video
+                                    class="tv-video"
+                                    id="tv-video"
+                                    autoplay
+                                    muted
+                                    loop
+                                    playsinline
+                                    preload="metadata"
+                                >
+                                    <source
+                                        src="media/tv-noise.mp4"
+                                        type="video/mp4"
+                                    />
                                 </video>
 
-                                <img class="tv-image" id="tv-image" src="" alt="" hidden>
+                                <img
+                                    class="tv-image"
+                                    id="tv-image"
+                                    src=""
+                                    alt=""
+                                    hidden
+                                />
                             </div>
                         </aside>
                     </div>
@@ -128,8 +225,19 @@
                 <!-- Подвал -->
                 <footer class="utility-bar">
                     <div class="music-player is-paused" id="music-player">
-                        <button type="button" id="music-toggle" class="vinyl-button" aria-label="Play or pause music" aria-pressed="false">
-                            <img class="vinyl-image" src="media/vinyl-record.png" alt="" aria-hidden="true">
+                        <button
+                            type="button"
+                            id="music-toggle"
+                            class="vinyl-button"
+                            aria-label="Play or pause music"
+                            aria-pressed="false"
+                        >
+                            <img
+                                class="vinyl-image"
+                                src="media/vinyl-record.png"
+                                alt=""
+                                aria-hidden="true"
+                            />
                         </button>
                         <div class="track-display">
                             <span class="track-label" data-i18n="nowPlaying">
@@ -142,18 +250,38 @@
                         </div>
                     </div>
                     <div class="utility-controls">
-                        <button type="button" id="advice-button" class="utility-button" data-i18n="advice">
+                        <button
+                            type="button"
+                            id="advice-button"
+                            class="utility-button"
+                            data-i18n="advice"
+                        >
                             Советы
                         </button>
-                        <button type="button" id="language-toggle" class="utility-button">
+                        <button
+                            type="button"
+                            id="language-toggle"
+                            class="utility-button"
+                        >
                             RU / EN
                         </button>
 
-                        <button type="button" id="font-size-toggle" class="utility-button" aria-pressed="false">
+                        <button
+                            type="button"
+                            id="font-size-toggle"
+                            class="utility-button"
+                            aria-pressed="false"
+                        >
                             A+
                         </button>
 
-                        <button type="button" id="contrast-toggle" class="utility-button" aria-pressed="false" data-i18n="contrast">
+                        <button
+                            type="button"
+                            id="contrast-toggle"
+                            class="utility-button"
+                            aria-pressed="false"
+                            data-i18n="contrast"
+                        >
                             Контраст
                         </button>
                     </div>
@@ -162,6 +290,10 @@
         </div>
 
         <audio id="background-music" preload="metadata"></audio>
-        <audio id="celebration-music" src="sounds/OHMYGODYPUFOUNDIT.mp3" preload="metadata"></audio>
+        <audio
+            id="celebration-music"
+            src="sounds/OHMYGODYPUFOUNDIT.mp3"
+            preload="metadata"
+        ></audio>
     </body>
-</html> 
+</html>

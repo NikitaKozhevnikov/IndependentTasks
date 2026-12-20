@@ -14,11 +14,7 @@
     --color-success: #72f0bd;
     --color-blue: #1769d2;
     --color-blue-light: #62a9ff;
-    --font-main:
-        "Trebuchet MS",
-        "Segoe UI",
-        Arial,
-        sans-serif;
+    --font-main: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
     --header-height: 94px;
     --footer-height: 96px;
     --content-max: 1440px;
@@ -28,6 +24,5 @@
     --text-outline:
         1px 1px 0 var(--color-text-shadow),
         -1px -1px 0 var(--color-text-shadow),
-        1px -1px 0 var(--color-text-shadow),
-        -1px 1px 0 var(--color-text-shadow);
+        1px -1px 0 var(--color-text-shadow), -1px 1px 0 var(--color-text-shadow);
 }

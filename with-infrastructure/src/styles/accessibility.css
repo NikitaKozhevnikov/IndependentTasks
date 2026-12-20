@@ -23,7 +23,8 @@
 
 .high-contrast .background-grid {
     opacity: 0.12;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px);
 }
 
